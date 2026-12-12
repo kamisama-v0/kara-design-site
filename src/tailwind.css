@@ -1,0 +1,11 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source "./main.tsx";
+@theme {
+ --color-paper: #f2f1e9;
+ --color-ink: #20221d;
+ --color-acid: #c3f45a;
+ --font-sans: Manrope, Arial, sans-serif;
+ --font-editorial: Newsreader, Georgia, serif;
+}

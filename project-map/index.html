@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2f1e9"><script>
+(() => {
+  let saved;
+  try { saved = localStorage.getItem("kara-color-theme"); } catch {}
+  const theme = saved === "light" || saved === "dark"
+    ? saved
+    : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
+  root.style.backgroundColor = theme === "dark" ? "#191a17" : "#f2f1e9";
+  document.querySelector('meta[name="theme-color"]').content = root.style.backgroundColor;
+})();
+</script><meta name="description" content="Explore Kara Design through an interactive isometric map of client work, Kara UI, and the From Ground Up field study."><title>Kara Design — Muhammad Zein Akbar</title><link rel="icon" href="/mark.svg" type="image/svg+xml"></head><body><div id="map-root"></div><noscript><main><h1>Project Map</h1><p><a href="/">Kara Design</a></p><ul><li><a href="https://karaui.kamisama-v0.my.id/">Kara UI</a></li><li><a href="https://norzein-akbar.netlify.app/">Norzein Akbar</a></li><li><a href="/#kls-title">KLS Bali archive</a></li><li><a href="/from-ground-up/">From Ground Up</a></li></ul></main></noscript><script type="module" src="/src/project-map.tsx"></script></body></html>

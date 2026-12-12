@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f2f1e9"><script>
+(() => {
+  let saved;
+  try { saved = localStorage.getItem("kara-color-theme"); } catch {}
+  const theme = saved === "light" || saved === "dark"
+    ? saved
+    : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  const root = document.documentElement;
+  root.dataset.theme = theme;
+  root.style.colorScheme = theme;
+  root.style.backgroundColor = theme === "dark" ? "#191a17" : "#f2f1e9";
+  document.querySelector('meta[name="theme-color"]').content = root.style.backgroundColor;
+})();
+</script><meta name="description" content="Kara Design is the independent web design and development studio of Muhammad Zein Akbar. Explore selected projects and the Kara UI component library."><title>Kara Design — Muhammad Zein Akbar</title><link rel="icon" href="/mark.svg" type="image/svg+xml"></head><body><div id="root"></div><script type="module" src="/src/main.tsx"></script></body></html>

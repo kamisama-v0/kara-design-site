@@ -1,0 +1,71 @@
+.km-section{
+ --map-paper:#ebe9df;--map-panel:#f4f2e9;--map-line:#afb0a0;--map-outline:#696c5e;--map-label:#4d5145;
+ --map-top:#f5f2e7;--map-east:#d2d1c4;--map-west:#e0ddcf;--map-glass:#b8c5af;--map-accent:#adc583;
+ --map-accent2:#b7ba93;--map-green:#c8cfad;--map-timber:#ac9981;--map-slab:#e9e7d8;--map-road:#dbd9ca;
+ --map-shadow:#d6d3c4;--map-pin:#ecece0;--map-pin-on:#24291e;--map-on-ink:#e0f8af;
+}
+[data-theme="dark"] .km-section{
+ --map-paper:#232622;--map-panel:#272a25;--map-line:#565c4e;--map-outline:#9fa692;--map-label:#c5ccba;
+ --map-top:#5c6455;--map-east:#42493f;--map-west:#50564a;--map-glass:#667a68;--map-accent:#92a968;
+ --map-accent2:#71825c;--map-green:#56694a;--map-timber:#8e7e67;--map-slab:#383e35;--map-road:#454b3f;
+ --map-shadow:#191d19;--map-pin:#2e342a;--map-pin-on:#c3f45a;--map-on-ink:#24291e;
+}
+.km-title{margin-bottom:clamp(20px,2.6vw,40px)}
+.km-board{border:1px solid var(--map-line);background:var(--map-paper);overflow:hidden;min-width:0}
+.km-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px clamp(12px,2.1vw,32px);border-bottom:1px solid var(--map-line);background:var(--map-panel)}
+.km-views,.km-index{display:flex;gap:5px;flex-wrap:wrap}
+.km-views button,.km-index button{min-height:40px;border:1px solid transparent;background:transparent;white-space:nowrap;padding:6px 10px;font-size:12px;font-weight:700;color:var(--map-label)}
+.km-views button:hover,.km-index button:hover{border-color:var(--map-line);color:var(--ink)}
+.km-views button[aria-pressed=true]{background:var(--map-paper);border-color:var(--map-line);color:var(--ink)}
+.km-caption,.km-detail-label,.km-index button span{color:var(--map-label);font:600 10px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.09em;text-transform:uppercase}
+.km-svg{display:block;width:100%;max-height:min(43vw,620px);height:auto;background-image:radial-gradient(var(--map-line) .55px,transparent .55px);background-size:17px 17px}
+.km-face{stroke:var(--map-outline);stroke-width:.75;stroke-linejoin:round}
+.km-top{fill:var(--map-top)}.km-east{fill:var(--map-east)}.km-west{fill:var(--map-west)}.km-glass{fill:var(--map-glass)}
+.km-accent{fill:var(--map-accent)}.km-accent2{fill:var(--map-accent2)}.km-green{fill:var(--map-green)}
+.km-timber{fill:var(--map-timber)}.km-paper{fill:var(--map-slab)}.km-road{fill:var(--map-road);stroke:none}.km-shadow{fill:var(--map-shadow);stroke:none}
+.km-tree-stem,.km-survey{stroke:var(--map-outline);stroke-width:.8}.km-survey{opacity:.67}.km-route{stroke-dasharray:4 5}
+.km-survey text,.km-map-type{fill:var(--map-label);stroke:none;font:600 10px ui-monospace,monospace;letter-spacing:.18em}
+.km-pin{cursor:pointer;transition:opacity .22s ease}
+.km-pin path{fill:none;stroke:var(--map-outline);stroke-width:.9}.km-pin circle{fill:var(--map-accent);stroke:var(--map-outline);stroke-width:.8}
+.km-pin rect{fill:var(--map-pin);stroke:var(--map-outline);stroke-width:.75}
+.km-pin text{fill:var(--ink);font:700 12px Manrope,sans-serif;pointer-events:none}.km-pin .km-pin-index{font:700 10px ui-monospace,monospace}
+.km-pin[data-active=true] rect,.km-pin:hover rect{fill:var(--map-pin-on)}.km-pin[data-active=true] text,.km-pin:hover text{fill:var(--map-on-ink)}
+.km-pin[data-muted=true]{opacity:.24;pointer-events:none}
+.km-index{padding:10px clamp(12px,2.1vw,32px);border-top:1px solid var(--map-line)}
+.km-index button[aria-pressed=true]{border-color:var(--map-line);background:var(--map-panel);color:var(--ink)}
+.km-index button span{margin-right:4px}
+.km-detail{display:grid;grid-template-columns:minmax(125px,.39fr) minmax(0,1.6fr) auto;align-items:center;gap:clamp(15px,3vw,47px);border-top:1px solid var(--map-line);background:var(--map-panel);padding:clamp(18px,2.5vw,36px) clamp(12px,2.1vw,32px)}
+.km-detail-label{display:grid;gap:7px}.km-detail-label span:first-child{color:var(--ink)}
+.km-detail h2{font-size:clamp(22px,3vw,40px);font-weight:710;letter-spacing:-.072em;line-height:1.06}
+.km-detail p{margin-top:7px;font-size:clamp(12px,1.1vw,16px);color:var(--dim);line-height:1.55;max-width:56ch}
+.km-action{display:inline-flex;gap:15px;align-items:center;justify-self:start;border-bottom:1px solid var(--map-line);padding:9px 0;font-size:13px;font-weight:740;white-space:nowrap}
+.km-action:hover{border-color:var(--ink)}.km-action span:last-child{font-size:19px;line-height:1}
+@media(max-width:800px){
+ .km-caption{display:none}
+ .km-svg{max-height:none}
+}
+@media(max-width:650px){
+ .km-toolbar{padding:7px 8px}
+ .km-views button,.km-index button{padding:5px 7px;min-height:44px}
+ .km-svg{width:100%;min-height:160px;background-size:12px 12px}
+ .km-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:6px}
+ .km-index button{text-align:left;padding-left:8px;white-space:normal}
+ .km-detail{grid-template-columns:1fr;gap:9px;padding:13px 12px 15px}
+ .km-detail-label{display:flex;gap:10px}
+ .km-detail p{margin-top:4px}
+ .km-action{padding:4px 0;min-height:40px;white-space:normal}
+}
+
+
+.km-page-header{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:clamp(64px,6vw,92px);border-bottom:1px solid var(--line)}
+.km-home{display:inline-flex;gap:10px;align-items:center;font-size:clamp(18px,1.8vw,25px);font-weight:790;letter-spacing:-.07em;min-height:44px}
+.km-page-header .theme-toggle{margin:0}
+.km-page .km-section{margin-top:clamp(27px,3.8vw,65px)}
+.km-page .km-section>.section-rule{border-top:0;padding-top:0}
+.km-page .section-title{margin-top:clamp(19px,2.25vw,36px)}
+.km-page :is(.km-title h1,.km-title h1 em){margin:0;transform:none}
+.km-page .km-title h1{font-size:clamp(43px,7vw,116px);line-height:.9;letter-spacing:-.082em}
+.km-page .km-title h1 em{font-size:1.04em;line-height:.78}
+.km-page-footer{display:flex;gap:10px 20px;justify-content:space-between;align-items:center;flex-wrap:wrap;margin-block:18px 28px;color:var(--dim);font-size:12px}
+.km-page-footer a{display:inline-flex;gap:9px;align-items:center;min-height:44px;font-weight:710;color:var(--ink)}
+.km-page-footer a:hover{text-decoration:underline;text-underline-offset:4px}

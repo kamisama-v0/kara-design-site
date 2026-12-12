@@ -1,0 +1,50 @@
+/* Drawing-board match cut: keep the plate as the single point of continuity. */
+@view-transition { navigation: auto; }
+
+:root[data-field-transition] {
+  --field-travel: 620ms;
+  --field-ease: cubic-bezier(.24,.72,.22,1);
+  --field-reveal: cubic-bezier(.18,.72,.3,1);
+}
+:root[data-field-transition] :is(.ground-study-plate, .gu-board) {
+  view-transition-name: field-plate;
+}
+:root[data-field-transition]::view-transition { pointer-events: none; }
+:root[data-field-transition]::view-transition-group(field-plate) {
+  z-index: 2;
+  animation-duration: var(--field-travel);
+  animation-timing-function: var(--field-ease);
+}
+:root[data-field-transition]::view-transition-image-pair(field-plate) { isolation: isolate; }
+:root[data-field-transition]::view-transition-old(field-plate) {
+  animation: field-plate-out 390ms cubic-bezier(.48,.02,.62,1) both;
+  mix-blend-mode: normal;
+}
+:root[data-field-transition]::view-transition-new(field-plate) {
+  animation: field-plate-in 420ms 86ms var(--field-reveal) both;
+  mix-blend-mode: normal;
+}
+:root[data-field-transition]::view-transition-old(root) {
+  animation: field-studio-out 380ms ease both;
+}
+:root[data-field-transition]::view-transition-new(root) {
+  animation: field-scene-in 510ms 65ms var(--field-reveal) both;
+}
+@keyframes field-studio-out { to { opacity: 0; transform: translateY(-9px); } }
+@keyframes field-scene-in { from { opacity: 0; transform: translateY(11px); } }
+@keyframes field-plate-out { 0%,30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes field-plate-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width:680px) {
+  :root[data-field-transition] { --field-travel: 530ms; }
+  :root[data-field-transition]::view-transition-new(root) { animation-duration: 430ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+@media (pointer: coarse) { @view-transition { navigation: none; } }
+:root[data-field-mobile-arrival] .gu-board { z-index: 3; pointer-events: none; }

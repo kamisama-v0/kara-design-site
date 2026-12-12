@@ -1,0 +1,48 @@
+/* A fractional grid track can return to zero or reverse midway without
+   guessing the content height. The text's padding lives inside the clip. */
+.service-row {
+  --fold-duration: 360ms;
+  --fold-ease: cubic-bezier(.32, 0, .18, 1);
+  border-block-end: 1px solid var(--line);
+}
+.service-row:first-child {border-block-start: 1px solid var(--line)}
+.service-heading {margin: 0}
+.service-trigger {
+  appearance: none;
+  display: grid; grid-template-columns: 32px minmax(0,1fr) 26px;
+  gap: 10px; align-items: center; width: 100%;
+  min-height: 48px; padding: 24px 0; border: 0;
+  background: transparent; text-align: start;
+}
+.service-trigger:focus-visible {outline-offset: -2px}
+.service-trigger .eyebrow {color: var(--dim)}
+.service-name {
+  color: var(--ink); font-size: clamp(20px,2.05vw,38px);
+  font-weight: 560; line-height: 1.14; letter-spacing: -.055em;
+}
+.service-panel {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows var(--fold-duration) var(--fold-ease);
+}
+.service-row[data-expanded="true"] .service-panel {grid-template-rows: 1fr}
+.service-clip {min-height: 0; overflow: hidden}
+.service-clip > p {
+  max-width: 62ch; margin: 0; padding: 0 38px 24px 42px;
+  color: var(--dim); font-weight: 420; line-height: 1.55;
+  opacity: 0; transform: translateY(-3px);
+  transition: opacity 220ms ease, transform var(--fold-duration) var(--fold-ease);
+}
+.service-row[data-expanded="true"] .service-clip > p {opacity: 1; transform: none}
+.service-trigger .plus::after {
+  transition: transform var(--fold-duration) var(--fold-ease);
+}
+.service-trigger[aria-expanded="true"] .plus::after {transform: rotate(0)}
+.service-row:focus-within {opacity: 1 !important; transform: none !important}
+@media (max-width: 680px) {.service-clip > p {padding-right: 12px}}
+@media (prefers-reduced-motion: reduce) {
+  .service-panel, .service-trigger .plus::after, .service-clip > p {transition: none}
+  .service-clip > p {transform: none}
+}
+
+/* The open panel animates, but must not itself become a scroll anchor. */
+.service-list {overflow-anchor:none}

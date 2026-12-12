@@ -1,0 +1,44 @@
+/* Native-scrolling form study. Image, controls, copy and links remain accessible
+   even when all scroll effects are disabled. */
+.section-rule{position:relative;border-top-color:var(--line)}
+.section-rule::before{content:"";pointer-events:none;position:absolute;inset:-1px 0 auto;height:1px;background:var(--ink);transform:scaleX(var(--rule-length,1));transform-origin:left}
+.registered-wire{width:100%;height:100%;display:block}
+.scan-film,.scan-line{position:absolute;inset:0;pointer-events:none}
+.scan-film{background:#1e241e;clip-path:inset(0 100% 0 0)}
+.stage>.scan-film,.stage>.scan-line{transition:none}
+.scan-line{right:auto;width:1px;background:#c3f45a;box-shadow:0 0 12px #c3f45a6b}
+.scan-line::before{position:absolute;content:"";top:20%;left:-3px;width:7px;height:7px;background:var(--acid);transform:rotate(45deg)}
+.stage:not([data-mode="auto"]) :is(.scan-film,.scan-line){display:none}
+.switch button[data-auto]{padding-inline:9px;min-width:47px}
+.obj-label{display:inline-flex;align-items:center;gap:7px;max-width:50%}
+.obj-label svg{width:10px;height:10px}
+.manual-caption{display:none}
+@media(prefers-reduced-motion:reduce){
+  .scan-film,.scan-line,.switch [data-auto]{display:none!important}
+  .motion-caption{display:none}.manual-caption{display:inline}
+}
+@media(max-width:420px){
+  .switch button{min-width:34px}
+  .switch button[data-auto]{min-width:43px}
+  .obj-label{font-size:8px;padding:4px;gap:4px}
+}
+
+/* Chapter registration and masked type. Static baseline is always readable. */
+.chapter-mask{display:block;clip-path:inset(-.13em -.22em -.22em -.16em)}
+.chapter-line{display:block}
+.section-rule::before,.project-archive .archive-head::before{
+  height:2px;transform:scaleX(var(--rule-length,1));
+  background:linear-gradient(90deg,var(--ink) 0 83%,#729828 100%)
+}
+.project-archive .archive-head{position:relative;border-top-color:var(--line)}
+.project-archive .archive-head::before{content:"";position:absolute;inset:-1px 0 auto;pointer-events:none;transform-origin:left}
+.contact{position:relative;isolation:isolate;background:var(--paper)}
+.contact-stock{
+  position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:var(--acid);clip-path:inset(0 calc(100% - var(--stock-open,100%)) 0 0)
+}
+.contact-stock::after{
+  content:"";position:absolute;inset:0 auto 0 calc(var(--stock-open,100%) - 1px);
+  width:1px;background:#4b6523
+}
+.work-item:focus-within :is(.ui-art,.wood-art,.kls-art){clip-path:none!important;transform:none!important}

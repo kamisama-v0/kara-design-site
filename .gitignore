@@ -1,0 +1,16 @@
+node_modules
+dist
+.qa
+.env.local
+*.log
+
+build/
+
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+Thumbs.db
+.DS_Store

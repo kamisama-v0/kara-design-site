@@ -1,0 +1,14 @@
+name: kara-design
+services:
+  kara-design:
+    image: ${KARA_IMAGE:?Set KARA_IMAGE to a tested GHCR release}
+    restart: unless-stopped
+    init: true
+    mem_limit: 384m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    networks: [proxy]
+networks:
+  proxy:
+    external: true
+    name: ${KARA_PROXY_NETWORK:?Set KARA_PROXY_NETWORK to the network reachable by Nginx}

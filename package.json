@@ -1,0 +1,41 @@
+{
+  "name": "kara-showcase",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test:model": "node scripts/test-k-model.mjs",
+    "test:accordion": "node scripts/test-accordion.mjs",
+    "test:chapters": "node scripts/test-chapters.mjs",
+    "dev": "tsc -p tsconfig.server.json && node build/server/main.js --dev",
+    "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build",
+    "preview": "node build/server/main.js",
+    "test:browser": "node scripts/test.mjs",
+    "test:motion": "node scripts/test-motion.mjs",
+    "start": "node build/server/main.js"
+  },
+  "dependencies": {
+    "@fontsource-variable/manrope": "^5.2.6",
+    "@fontsource-variable/newsreader": "^5.2.6",
+    "@nestjs/common": "^11",
+    "@nestjs/core": "^11",
+    "@nestjs/platform-express": "^11",
+    "gsap": "^3.15.1",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@types/node": "^22",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.187.0",
+    "playwright-core": "^1.56.1",
+    "tailwindcss": "^4",
+    "typescript": "~5.8.3",
+    "vite": "^7.2.2"
+  }
+}

@@ -1,0 +1,54 @@
+import assert from "node:assert/strict";
+import {existsSync,mkdirSync} from "node:fs";
+import {chromium} from "playwright-core";
+const origin=process.env.TEST_ORIGIN||"http://127.0.0.1:5180";
+const executablePath=[process.env.CHROME_PATH,"C:/Program Files/Google/Chrome/Application/chrome.exe","C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe","/usr/bin/chromium"].find(s=>s&&existsSync(s));
+const browser=await chromium.launch({executablePath,args:["--no-first-run"]});
+mkdirSync(".qa",{recursive:true});
+try{
+  for(const viewport of [{width:1440,height:900},{width:390,height:844}]){
+    const ctx=await browser.newContext({viewport,colorScheme:"dark",reducedMotion:"reduce"});
+    const p=await ctx.newPage();
+    const errors=[],requests=[];
+    p.on("pageerror",e=>errors.push(String(e)));p.on("request",r=>requests.push(r.url()));
+    await p.goto(origin,{waitUntil:"networkidle"});
+    const showcase=p.locator("#from-ground-up-study");
+    await showcase.scrollIntoViewIfNeeded();
+    await showcase.locator("img").evaluate(im=>im.decode());
+    assert.ok(!requests.some(url=>url.endsWith("/house.glb")));
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await showcase.screenshot({path:".qa/from-ground-up-home-card-"+viewport.width+".png"});
+    await showcase.getByRole("link",{name:"Open the 3D study"}).click();
+    await p.waitForURL("**/from-ground-up/");
+    await p.getByRole("button",{name:/04 Light/}).click();
+    await p.locator(".gu-still").evaluate(im=>im.decode());
+    assert.equal(await p.locator("html").getAttribute("data-theme"),"dark");
+    assert.equal(await p.getByRole("button",{name:"Dark mode"}).getAttribute("aria-pressed"),"true");
+    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    await p.screenshot({path:".qa/from-ground-up-dark-"+viewport.width+".png"});
+    await p.getByRole("button",{name:"Dark mode"}).click();
+    assert.equal(await p.locator("html").getAttribute("data-theme"),"light");
+    await p.getByRole("link",{name:"Kara Design",exact:true}).click();
+    await p.waitForURL(origin+"/");
+    assert.equal(await p.getByRole("button",{name:"Dark mode"}).getAttribute("aria-pressed"),"false");
+    await p.goto(origin+"/from-ground-up/",{waitUntil:"networkidle"});
+    assert.equal(await p.locator("html").getAttribute("data-theme"),"light");
+    assert.deepEqual(errors,[]);
+    await ctx.close();
+    console.log(viewport.width+": Selected Work links to model; lazy still; theme persists across pages; no overflow");
+  }
+  const p=await browser.newPage({viewport:{width:1440,height:900},colorScheme:"light"});
+  await p.goto(origin+"/from-ground-up/",{waitUntil:"networkidle"});
+  await p.locator('.gu-board[data-render="3d"]').waitFor();
+  await p.getByRole("button",{name:/02 Frame/}).click();
+  await p.waitForFunction(()=>Math.abs(Number(document.querySelector("canvas")?.dataset.houseProgress)-.5)<.00015);
+  await p.getByRole("button",{name:"Dark mode"}).click();
+  await p.waitForTimeout(250);
+  assert.equal(await p.locator("html").getAttribute("data-theme"),"dark");
+  assert.equal(await p.locator("canvas").getAttribute("data-house-progress"),"0.5000");
+  await p.getByRole("button",{name:/04 Light/}).click();
+  await p.waitForFunction(()=>document.querySelector("canvas")?.dataset.houseProgress==="1.0000");
+  await p.waitForTimeout(120);
+  await p.screenshot({path:".qa/from-ground-up-dark-webgl.png"});
+  console.log("WebGL switches theme without restarting progress and renders the lit house");
+}finally{await browser.close()}

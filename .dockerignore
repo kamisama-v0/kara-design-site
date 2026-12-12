@@ -1,0 +1,11 @@
+.git
+.github
+.qa
+node_modules
+build
+dist
+models
+scripts
+deploy
+.env*
+*.log

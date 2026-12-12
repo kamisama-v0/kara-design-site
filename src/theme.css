@@ -1,0 +1,54 @@
+.theme-toggle {
+  display: grid;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  transition: border-color .2s, background-color .2s, color .2s;
+}
+.theme-toggle:hover {border-color: var(--ink); background: #e7e8dc}
+@media (min-width: 681px) {
+  .theme-toggle {margin-inline-start: calc(-1 * clamp(20px, 4vw, 70px) + 10px)}
+}
+@media (max-width: 740px) and (min-width: 681px) {
+  .desktop-nav {gap: 16px}
+}
+@media (max-width: 680px) {
+  .head-inner .theme-toggle {margin-inline-start: 0}
+}
+@media (max-width: 370px) {
+  .head-inner .head-contact {display: none}
+  .head-inner .theme-toggle {margin-inline-start: auto}
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle {transition: none}
+}
+
+:root[data-theme="dark"] {
+  --paper: #191a17;
+  --ink: #eeeade;
+  --dim: #bcb9ad;
+  --line: #5b5d54;
+  --dark-lime: #c3f45a;
+  --dark-on-lime: #202717;
+  --dark-stock: #22271c;
+}
+[data-theme="dark"] ::selection {background: var(--dark-lime); color: var(--dark-on-lime)}
+[data-theme="dark"] .skip {color: var(--dark-on-lime)}
+[data-theme="dark"] :is(a,button,summary):focus-visible {outline-color: var(--dark-lime)}
+[data-theme="dark"] h1 em span {color: #a4c864}
+[data-theme="dark"] .theme-toggle:hover {background: #292d22; border-color: var(--dark-lime); color: var(--dark-lime)}
+[data-theme="dark"] .head-contact:hover {background: var(--dark-lime); color: var(--dark-on-lime); border-color: var(--dark-lime)}
+[data-theme="dark"] .primary {background: var(--ink); color: var(--paper)}
+[data-theme="dark"] .primary:hover {background: var(--dark-lime); color: var(--dark-on-lime); border-color: var(--dark-lime)}
+[data-theme="dark"] .switch button[aria-pressed="true"] {color: var(--dark-on-lime)}
+[data-theme="dark"] .studio-sign > span {background: var(--dark-stock); border: 1px solid #6e804e}
+[data-theme="dark"] .contact-stock {background: var(--dark-stock)}
+[data-theme="dark"] .contact-stock::after {background: #6e804e}
+[data-theme="dark"] .contact-layout h2 em {color: #bfdc94}
+[data-theme="dark"] .phone-nav {box-shadow: 0 6px 0 #0006}

@@ -1,0 +1,43 @@
+name: Deploy Kara Design to Tencent VPS
+on:
+  workflow_dispatch:
+    inputs:
+      revision:
+        description: Full commit SHA of an image already published by CI
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: kara-design-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.repository == 'kamisama-v0/kara-design' && github.ref == 'refs/heads/main' && vars.KARA_DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: production
+    steps:
+      - name: Request release through the dedicated deployment key
+        shell: bash
+        env:
+          REVISION: ${{ inputs.revision }}
+          VPS_HOST: ${{ secrets.KARA_VPS_HOST }}
+          VPS_USER: ${{ secrets.KARA_VPS_USER }}
+          VPS_KEY: ${{ secrets.KARA_VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.KARA_VPS_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          [[ "$REVISION" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$VPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
+          [[ "$VPS_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
+          test -n "$VPS_KEY" && test -n "$VPS_KNOWN_HOSTS"
+          umask 077
+          ssh_dir="$(mktemp -d)"
+          trap 'rm -rf "$ssh_dir"' EXIT
+          printf '%s\n' "$VPS_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -T -i "$ssh_dir/key" -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            "$VPS_USER@$VPS_HOST" "sha-$REVISION"

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en" data-theme-light="#f2efe7" data-theme-dark="#171a1c">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2efe7">
+  <script>
+    (() => {
+      const root = document.documentElement;
+      let saved;
+      try { saved = localStorage.getItem("kara-color-theme"); } catch {}
+      const theme = saved === "light" || saved === "dark" ? saved :
+        (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      root.dataset.theme = theme;
+      root.style.colorScheme = theme;
+      root.style.backgroundColor = theme === "dark" ? root.dataset.themeDark : root.dataset.themeLight;
+      document.querySelector('meta[name="theme-color"]').content = root.style.backgroundColor;
+    })();
+  </script>
+  <meta name="description" content="An interactive study in how a tropical pavilion comes together. Scroll from the first survey line to the last light.">
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="/art/ground-up/figures-01-site.webp">
+  <title>From Ground Up — Kara Design</title>
+</head>
+<body>
+  <div id="ground-root"></div>
+  <noscript><main><h1>From Ground Up</h1><p>A study of a tropical pavilion, from survey lines to the last light.</p><img style="max-width:100%" src="/art/ground-up/figures-04-complete.webp" alt="The completed pavilion with two parents and their son"><p><a href="/">Back to Kara Design</a></p></main></noscript>
+  <script type="module" src="/src/ground-up.tsx"></script>
+</body>
+</html>
