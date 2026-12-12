@@ -4,9 +4,7 @@ Push to main to build and smoke-test the production container on GitHub Actions.
 A successful build publishes a commit-specific image to private GHCR and deploys
 it to Tencent. Pull requests only test. No self-hosted runner is required.
 
-Only main can deploy through the configured workflows. This private GitHub Free
-repository uses repository-level secrets; fork workflows cannot receive them.
-Review who has write access before granting it to another collaborator.
+Deployment secrets are available only to main in the production environment.
 The deployment uses a
 dedicated non-root SSH account with a forced command, and the sole permitted sudo
 command is the root-owned deployment gate, with no arguments. The workflow

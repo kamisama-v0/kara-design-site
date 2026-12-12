@@ -16,7 +16,7 @@ jobs:
       contents: read
       packages: write
     env:
-      IMAGE: ghcr.io/kamisama-v0/kara-design
+      IMAGE: ghcr.io/kamisama-v0/kara-design-site
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,7 +36,7 @@ jobs:
           curl -fsS http://127.0.0.1:5180/art/ground-up/house.glb -o "$RUNNER_TEMP/house.glb"
           test "$(head -c 4 "$RUNNER_TEMP/house.glb")" = glTF
       - name: Publish tested image to GHCR
-        if: github.repository == 'kamisama-v0/kara-design' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        if: github.repository == 'kamisama-v0/kara-design-site' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
@@ -54,8 +54,3 @@ jobs:
     uses: ./.github/workflows/deploy-vps.yml
     with:
       revision: ${{ github.sha }}
-    secrets:
-      KARA_VPS_HOST: ${{ secrets.KARA_VPS_HOST }}
-      KARA_VPS_USER: ${{ secrets.KARA_VPS_USER }}
-      KARA_VPS_SSH_KEY: ${{ secrets.KARA_VPS_SSH_KEY }}
-      KARA_VPS_KNOWN_HOSTS: ${{ secrets.KARA_VPS_KNOWN_HOSTS }}

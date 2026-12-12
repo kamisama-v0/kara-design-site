@@ -5,15 +5,6 @@ on:
       revision:
         required: true
         type: string
-    secrets:
-      KARA_VPS_HOST:
-        required: true
-      KARA_VPS_USER:
-        required: true
-      KARA_VPS_SSH_KEY:
-        required: true
-      KARA_VPS_KNOWN_HOSTS:
-        required: true
   workflow_dispatch:
     inputs:
       revision:
@@ -30,9 +21,10 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.repository == 'kamisama-v0/kara-design' && github.ref == 'refs/heads/main' && vars.KARA_DEPLOY_ENABLED == 'true'
+    if: github.repository == 'kamisama-v0/kara-design-site' && github.ref == 'refs/heads/main' && vars.KARA_DEPLOY_ENABLED == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: production
     steps:
       - name: Request release through the dedicated deployment key
         shell: bash
