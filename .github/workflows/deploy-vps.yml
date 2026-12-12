@@ -7,7 +7,8 @@ on:
         required: true
         type: string
 
-permissions: {}
+permissions:
+  packages: read
 concurrency:
   group: kara-design-production
   cancel-in-progress: false
@@ -22,6 +23,7 @@ jobs:
       - name: Request release through the dedicated deployment key
         shell: bash
         env:
+          GHCR_TOKEN: ${{ github.token }}
           REVISION: ${{ inputs.revision }}
           VPS_HOST: ${{ secrets.KARA_VPS_HOST }}
           VPS_USER: ${{ secrets.KARA_VPS_USER }}
@@ -38,6 +40,6 @@ jobs:
           trap 'rm -rf "$ssh_dir"' EXIT
           printf '%s\n' "$VPS_KEY" > "$ssh_dir/key"
           printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
-          ssh -T -i "$ssh_dir/key" -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes \
+          printf '%s\n%s\n' "$GITHUB_ACTOR" "$GHCR_TOKEN" | ssh -T -i "$ssh_dir/key" -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
             "$VPS_USER@$VPS_HOST" "sha-$REVISION"
