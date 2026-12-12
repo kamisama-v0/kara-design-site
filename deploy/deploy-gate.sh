@@ -2,7 +2,7 @@
 set -euo pipefail
 umask 077
 cd /opt/kara-design
-tag=${SSH_ORIGINAL_COMMAND:-}
+IFS= read -r tag
 [[ "$tag" =~ ^sha-[0-9a-f]{40}$ ]] || exit 64
 IFS= read -r actor && IFS= read -r token
 [[ "$actor" =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*(\[bot\])?$ && -n "$token" ]] || exit 64
@@ -26,7 +26,7 @@ if release "$digest"; then
   printf '%s\n' "$digest" > current-image.new
   mv -f -- current-image.new current-image
 else
-  if [[ "$previous" =~ ^ghcr\.io/kamisama-v0/kara-design@sha256:[0-9a-f]{64}$ ]]; then
+  if [[ "$previous" =~ ^ghcr\.io/kamisama-v0/kara-design(@sha256:[0-9a-f]{64}|:sha-[0-9a-f]{40})$ ]]; then
     release "$previous"
   else
     KARA_IMAGE="$digest" docker compose -f compose.yml rm --stop --force kara-design

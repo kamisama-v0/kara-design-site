@@ -1,5 +1,10 @@
 name: Deploy Kara Design to Tencent VPS
 on:
+  workflow_call:
+    inputs:
+      revision:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       revision:
@@ -8,6 +13,7 @@ on:
         type: string
 
 permissions:
+  contents: read
   packages: read
 concurrency:
   group: kara-design-production
@@ -24,6 +30,7 @@ jobs:
         shell: bash
         env:
           GHCR_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ github.token }}
           REVISION: ${{ inputs.revision }}
           VPS_HOST: ${{ secrets.KARA_VPS_HOST }}
           VPS_USER: ${{ secrets.KARA_VPS_USER }}
@@ -35,6 +42,13 @@ jobs:
           [[ "$VPS_HOST" =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]]
           [[ "$VPS_USER" =~ ^[a-z_][a-z0-9_-]*$ ]]
           test -n "$VPS_KEY" && test -n "$VPS_KNOWN_HOSTS"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq '.object.sha')
+            if [[ "$REVISION" != "$latest" ]]; then
+              echo "A newer main revision exists; skipping this deployment."
+              exit 0
+            fi
+          fi
           umask 077
           ssh_dir="$(mktemp -d)"
           trap 'rm -rf "$ssh_dir"' EXIT
@@ -42,4 +56,5 @@ jobs:
           printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
           printf '%s\n%s\n' "$GITHUB_ACTOR" "$GHCR_TOKEN" | ssh -T -i "$ssh_dir/key" -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
-            "$VPS_USER@$VPS_HOST" "sha-$REVISION"
+                        "$VPS_USER@$VPS_HOST" "sha-$REVISION"
+          curl --retry 4 --retry-all-errors --max-time 10 -fsS https://kamisama-v0.my.id/healthz | jq -e '.status == "ok" and .service == "kara-showcase"'
