@@ -5,16 +5,9 @@ on:
       revision:
         required: true
         type: string
-  workflow_dispatch:
-    inputs:
-      revision:
-        description: Full commit SHA of an image already published by CI
-        required: true
-        type: string
-
 permissions:
   contents: read
-  packages: read
+  actions: read
 concurrency:
   group: kara-design-production
   cancel-in-progress: false
@@ -26,10 +19,13 @@ jobs:
     timeout-minutes: 10
     environment: production
     steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: kara-design-image
+          path: release-image
       - name: Request release through the dedicated deployment key
         shell: bash
         env:
-          GHCR_TOKEN: ${{ github.token }}
           GH_TOKEN: ${{ github.token }}
           REVISION: ${{ inputs.revision }}
           VPS_HOST: ${{ secrets.KARA_VPS_HOST }}
@@ -54,7 +50,9 @@ jobs:
           trap 'rm -rf "$ssh_dir"' EXIT
           printf '%s\n' "$VPS_KEY" > "$ssh_dir/key"
           printf '%s\n' "$VPS_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
-          printf '%s\n%s\n' "$GITHUB_ACTOR" "$GHCR_TOKEN" | ssh -T -i "$ssh_dir/key" -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes \
+          archive=release-image/kara-design-image.tar.gz
+          sum=$(sha256sum "$archive" | cut -d " " -f1)
+          { printf '%s\n' "$sum"; cat "$archive"; } | ssh -T -i "$ssh_dir/key" -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes \
             -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
                         "$VPS_USER@$VPS_HOST" "sha-$REVISION"
           curl --retry 4 --retry-all-errors --max-time 10 -fsS https://kamisama-v0.my.id/healthz | jq -e '.status == "ok" and .service == "kara-showcase"'
